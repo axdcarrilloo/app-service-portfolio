@@ -218,3 +218,31 @@ Implementación de diseño adaptable a 4 tipos de pantalla en todos los componen
 
 ### Task 17 ✅ — Documentación (segunda actualización completa)
 Actualización de README, project-creation, components y planning con las tareas 15 y 16.
+
+### Task 18 ✅ — Linting (ESLint + @angular-eslint + Prettier)
+Configuración de análisis estático de código:
+
+**Paquetes instalados:**
+- `eslint@10.17.0` — linter base con flat config
+- `typescript-eslint@8.77.0` — reglas TypeScript
+- `@angular-eslint@22.9.0` — plugin TS + plugin template + parser + schematics
+- `eslint-config-prettier@10.2.0` — compatibilidad con Prettier
+
+**Archivos creados/actualizados:**
+- `eslint.config.mjs` — flat config ESM: reglas Angular, TypeScript, accesibilidad, Prettier
+- `angular.json` — target `lint` con `@angular-eslint/builder:lint`
+- `package.json` — scripts `lint`, `lint:fix`, `lint:html`
+- `pnpm-workspace.yaml` — builds aprobados para pnpm v12 (reemplaza `package.json["pnpm"]`)
+- `.vscode/settings.json` — auto-fix ESLint on save + Prettier formatter
+- `.prettierrc` — alineado con ESLint (trailingComma, arrowParens, endOfLine lf)
+- `.gitignore` — archivos temporales de setup excluidos
+
+**Resultado inicial:** `0 errores, 2 warnings` (console.log en contact.ts y server.ts)
+
+**Decisiones clave:**
+- Se omite `processInlineTemplates` processor porque todos los componentes usan `templateUrl`
+- `eslint-config-prettier` va siempre al final de la config para no pisar las reglas de formato
+- pnpm v12 ya no lee `package.json["pnpm"]` → configuración migrada a `pnpm-workspace.yaml`
+
+### Task 19 ✅ — Documentación (tercera actualización completa)
+Actualización de README, commands, project-creation y planning con la tarea 18 (linting).

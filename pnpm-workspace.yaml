@@ -1,0 +1,9 @@
+# pnpm v12 — Configuración del proyecto
+# Docs: https://pnpm.io/settings
+
+# Paquetes nativos autorizados a ejecutar build scripts
+onlyBuiltDependencies:
+  - "@parcel/watcher"
+  - esbuild
+  - lmdb
+  - msgpackr-extract
