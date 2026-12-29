@@ -27,8 +27,7 @@ jobs:
 
       - name: Instalar pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 12
+        # La versión se lee automáticamente desde packageManager en package.json
 
       - name: Configurar Node.js 20
         uses: actions/setup-node@v4
