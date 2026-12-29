@@ -36,7 +36,7 @@ jobs:
           cache: pnpm
 
       - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Build de producción (SSG con baseHref para GitHub Pages)
         run: pnpm exec ng build --base-href /app-service-portfolio/
