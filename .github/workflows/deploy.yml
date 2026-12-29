@@ -1,0 +1,62 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # Permite disparar manualmente desde GitHub UI
+
+permissions:
+  contents: read
+  pages: write     # Permiso para escribir en GitHub Pages
+  id-token: write  # Autenticación OIDC segura (requerido por deploy-pages)
+
+# Evita deploys simultáneos; espera a que el actual termine
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # ── Job 1: Build ─────────────────────────────────────────────────────────
+  build:
+    name: Build Angular SSG
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Build de producción (SSG con baseHref para GitHub Pages)
+        run: pnpm exec ng build --base-href /app-service-portfolio/
+
+      - name: Upload del artifact a GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/app-services-portfolio/browser
+
+  # ── Job 2: Deploy ─────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy a GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build # Espera a que build termine con éxito
+
+    steps:
+      - name: Deploy a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
