@@ -21,6 +21,7 @@
     @include container;
     @include flex-between;
     gap: $space-6;
+    overflow: hidden; // Evita que el contenido del header desborde
   }
 
   // Logo
@@ -33,6 +34,7 @@
     color: var(--color-text-primary);
     transition: opacity var(--transition-fast);
     white-space: nowrap;
+    flex-shrink: 0; // El logo nunca se encoge
 
     &:hover { opacity: 0.8; }
 
@@ -140,11 +142,13 @@
   &__mobile-nav {
     overflow: hidden;
     max-height: 0;
+    width: 100%; // Garantiza ancho completo del viewport
     transition: max-height var(--transition-slow);
     background: rgba(6, 8, 15, 0.97);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
-    &--open { max-height: 360px; }
+    &--open { max-height: 400px; }
   }
 
   &__mobile-menu {
@@ -153,6 +157,7 @@
     padding-block: $space-4 $space-6;
     gap: $space-2;
     list-style: none;
+    overflow-x: hidden; // Previene scroll horizontal en el menú móvil
   }
 
   &__mobile-link {
