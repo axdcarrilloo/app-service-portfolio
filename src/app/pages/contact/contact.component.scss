@@ -8,6 +8,7 @@
 .contact {
   @include section-base;
   background: var(--color-bg-secondary);
+  overflow-x: hidden; // Defensa adicional a nivel de sección
 
   &__container {
     @include container;
@@ -20,6 +21,10 @@
     text-align: center;
     gap: $space-4;
     margin-bottom: $space-12;
+
+    @include respond-to('tablet') {
+      margin-bottom: $space-10;
+    }
 
     @include respond-to('mobile') {
       margin-bottom: $space-8;
@@ -37,35 +42,48 @@
     text-align: center;
     line-height: var(--leading-relaxed);
 
-    @include respond-to('mobile') {
+    @include respond-to('tablet') {
       font-size: $text-base;
+      max-width: 45ch;
+    }
+
+    @include respond-to('mobile') {
+      font-size: $text-sm;
+      max-width: 100%;
     }
   }
 
-  // Grid de cards de contacto
+  // ── Grid de cards ───────────────────────────────────────────────────────────
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: $space-4;
     list-style: none;
-    max-width: 900px;
-    margin-inline: auto;
+    width: 100%;
 
-    @include respond-to('desktop') {
-      grid-template-columns: repeat(2, 1fr);
+    // Desktop (> 1024px): 3 columnas, max 900px centrado
+    @include respond-from('desktop') {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 900px;
+      margin-inline: auto;
     }
 
+    // Laptop (769px – 1024px): 2 columnas
+    grid-template-columns: repeat(2, 1fr);
+
+    // Tablet (481px – 768px): 2 columnas, gap más compacto
     @include respond-to('tablet') {
       grid-template-columns: repeat(2, 1fr);
       gap: $space-3;
     }
 
+    // Mobile (≤ 480px): 1 columna
     @include respond-to('mobile') {
       grid-template-columns: 1fr;
+      gap: $space-3;
     }
   }
 
-  // Card individual
+  // ── Card individual ─────────────────────────────────────────────────────────
   &__card {
     display: flex;
     align-items: center;
@@ -74,6 +92,7 @@
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xl);
+    overflow: hidden; // Previene que el contenido interno desborde la card
     transition:
       border-color var(--transition-base),
       transform var(--transition-base),
@@ -87,6 +106,16 @@
 
     &:focus-visible {
       @include focus-ring;
+    }
+
+    @include respond-to('tablet') {
+      padding: $space-4;
+      gap: $space-3;
+    }
+
+    @include respond-to('mobile') {
+      padding: $space-4 $space-3;
+      gap: $space-3;
     }
 
     // Modificador: destacado (email y LinkedIn)
@@ -110,13 +139,26 @@
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
     flex-shrink: 0;
+
+    @include respond-to('tablet') {
+      width: 42px;
+      height: 42px;
+      font-size: $text-xl;
+    }
+
+    @include respond-to('mobile') {
+      width: 38px;
+      height: 38px;
+      font-size: $text-lg;
+    }
   }
 
   &__card-info {
     @include flex-column;
     gap: $space-1;
     flex: 1;
-    min-width: 0;
+    min-width: 0; // Permite que el texto se trunque correctamente en flex
+    overflow: hidden;
   }
 
   &__card-label {
@@ -135,6 +177,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 100%;
+
+    @include respond-to('tablet') {
+      font-size: $text-xs;
+    }
+
+    @include respond-to('mobile') {
+      font-size: $text-xs;
+      // En mobile se permite wrapping para valores largos
+      white-space: normal;
+      word-break: break-all;
+      overflow-wrap: break-word;
+    }
   }
 
   &__card-arrow {
@@ -145,6 +200,11 @@
     .contact__card:hover & {
       transform: translateX(3px);
       color: var(--color-primary);
+    }
+
+    // Ocultar flecha en mobile para ganar espacio
+    @include respond-to('mobile') {
+      display: none;
     }
   }
 }
