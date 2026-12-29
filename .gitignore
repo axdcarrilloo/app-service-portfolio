@@ -42,6 +42,8 @@ __screenshots__/
 # Build artifacts
 build.log
 git-info.txt
+git-step.txt
+commit-msg.txt
 /out-tsc
 
 # System files
