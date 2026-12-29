@@ -1,0 +1,106 @@
+// =============================================================================
+// TIPOGRAFÍA GLOBAL
+// =============================================================================
+@use 'variables' as *;
+
+:root {
+  --font-primary: #{$font-primary};
+  --font-mono:    #{$font-mono};
+
+  --text-xs:   #{$text-xs};
+  --text-sm:   #{$text-sm};
+  --text-base: #{$text-base};
+  --text-lg:   #{$text-lg};
+  --text-xl:   #{$text-xl};
+  --text-2xl:  #{$text-2xl};
+  --text-3xl:  #{$text-3xl};
+  --text-4xl:  clamp(#{$text-3xl}, 4vw, #{$text-4xl});
+  --text-5xl:  clamp(#{$text-4xl}, 5vw, #{$text-5xl});
+  --text-6xl:  clamp(#{$text-5xl}, 6vw, #{$text-6xl});
+
+  --leading-tight:   1.2;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight:   -0.025em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.05em;
+  --tracking-widest:   0.12em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: $font-bold;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--text-6xl); }
+h2 { font-size: var(--text-5xl); }
+h3 { font-size: var(--text-3xl); }
+h4 { font-size: var(--text-2xl); }
+h5 { font-size: var(--text-xl); }
+h6 { font-size: var(--text-lg); }
+
+p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 65ch;
+}
+
+a {
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+
+  &:hover { color: var(--color-primary-light); }
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface);
+  color: var(--color-primary-light);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+// --- Clases utilitarias de sección ---
+.section-label {
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+  }
+}
+
+.section-heading {
+  font-size: var(--text-5xl);
+  font-weight: $font-extrabold;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  margin-bottom: $space-4;
+}
+
+.card-heading {
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}

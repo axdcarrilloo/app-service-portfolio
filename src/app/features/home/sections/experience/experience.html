@@ -1,0 +1,59 @@
+<section id="experience" class="experience" aria-labelledby="experience-title">
+  <div class="experience__container">
+    <div class="experience__header">
+      <span class="section-label">{{ lang.isEn() ? 'Work History' : 'Historial' }}</span>
+      <h2 id="experience-title" class="section-heading">
+        {{ lang.isEn() ? 'Professional Experience' : 'Experiencia Profesional' }}
+      </h2>
+      <p class="experience__subtitle">
+        {{ lang.isEn()
+          ? '7+ years building scalable systems across fintech, healthcare, enterprise and cloud.'
+          : '7+ años construyendo sistemas escalables en fintech, salud, empresa y cloud.' }}
+      </p>
+    </div>
+
+    <div class="experience__timeline" role="list">
+      @for (item of experiences; track item.company + item.period; let idx = $index) {
+        <article
+          class="experience__item"
+          [class.experience__item--left]="idx % 2 === 0"
+          [class.experience__item--right]="idx % 2 !== 0"
+          role="listitem"
+          [attr.aria-labelledby]="'exp-' + idx"
+        >
+          <div class="experience__marker" aria-hidden="true">
+            <span class="experience__marker-dot"></span>
+          </div>
+
+          <div class="experience__card">
+            <header class="experience__card-header">
+              <div>
+                <h3 [id]="'exp-' + idx" class="experience__card-role">
+                  {{ lang.isEn() ? item.roleEn : item.roleEs }}
+                </h3>
+                <p class="experience__card-company">{{ item.company }}</p>
+              </div>
+              <time class="experience__card-period">{{ item.period }}</time>
+            </header>
+
+            <p class="experience__card-description">
+              {{ lang.isEn() ? item.descEn : item.descEs }}
+            </p>
+
+            <ul class="experience__card-achievements" aria-label="{{ lang.isEn() ? 'Achievements' : 'Logros' }}">
+              @for (a of item.achievements; track a) {
+                <li class="experience__card-achievement">{{ a }}</li>
+              }
+            </ul>
+
+            <div class="experience__card-tech" aria-label="{{ lang.isEn() ? 'Technologies' : 'Tecnologías' }}">
+              @for (tech of item.technologies; track tech) {
+                <span class="experience__card-tech-tag">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

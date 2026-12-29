@@ -1,0 +1,80 @@
+<header class="header">
+  <div class="header__container">
+
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo" (click)="closeMenu()" aria-label="Ir al inicio">
+      <span class="header__logo-name">Alex Carrillo</span>
+      <span class="header__logo-dot" aria-hidden="true">.</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__menu" role="list">
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="header__menu-link--active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+              class="header__menu-link"
+            >{{ label(item) }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Lang toggle + hamburger -->
+    <div class="header__actions">
+      <div class="header__lang" role="group" aria-label="Cambiar idioma">
+        <button
+          class="header__lang-btn"
+          [class.header__lang-btn--active]="!lang.isEn()"
+          (click)="lang.set('es')"
+          aria-label="Español"
+        >ES</button>
+        <span class="header__lang-sep" aria-hidden="true"></span>
+        <button
+          class="header__lang-btn"
+          [class.header__lang-btn--active]="lang.isEn()"
+          (click)="lang.set('en')"
+          aria-label="English"
+        >EN</button>
+      </div>
+
+      <button
+        class="header__toggle"
+        [class.header__toggle--open]="isMenuOpen()"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-label="Abrir menú"
+      >
+        <span class="header__toggle-bar" aria-hidden="true"></span>
+        <span class="header__toggle-bar" aria-hidden="true"></span>
+        <span class="header__toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <nav
+    id="mobile-menu"
+    class="header__mobile-nav"
+    [class.header__mobile-nav--open]="isMenuOpen()"
+    [attr.aria-hidden]="!isMenuOpen()"
+    aria-label="Menú móvil"
+  >
+    <ul class="header__mobile-menu" role="list">
+      @for (item of navItems; track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="header__mobile-link--active"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+            class="header__mobile-link"
+            (click)="closeMenu()"
+          >{{ label(item) }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>

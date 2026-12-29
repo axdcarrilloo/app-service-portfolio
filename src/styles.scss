@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+// =============================================================================
+// ESTILOS GLOBALES — app-services-portfolio
+// Orden de importación: variables → reset → typography → mixins (disponibles
+// globalmente para componentes vía angular.json stylePreprocessorOptions)
+// =============================================================================
+
+@use 'styles/variables' as *;
+@use 'styles/reset';
+@use 'styles/typography';
+
+// Scroll suave global + offset para header fijo
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}

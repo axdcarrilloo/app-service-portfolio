@@ -39,6 +39,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Build artifacts
+build.log
+git-info.txt
+/out-tsc
+
 # System files
 .DS_Store
 Thumbs.db

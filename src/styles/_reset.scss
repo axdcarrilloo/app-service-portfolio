@@ -1,0 +1,118 @@
+// =============================================================================
+// RESET CSS3 MODERNO — app-services-portfolio
+// Basado en: https://piccalil.li/blog/a-modern-css-reset/
+// =============================================================================
+
+// Box sizing universal
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Eliminar margin/padding por defecto
+* {
+  margin: 0;
+  padding: 0;
+}
+
+// HTML y body base
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  line-height: 1.6;
+  font-family: var(--font-primary, 'Inter', system-ui, sans-serif);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Tipografía heredada
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+// Imágenes responsivas
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Texto que no desborde
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+// Listas sin estilo por defecto en roles de navegación
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+// Eliminar decoración de links en navegación
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Botones sin estilo por defecto
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Focus visible accesible (reemplaza outline: none global)
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+// Ocultar outline para interacción con mouse (mantener para teclado)
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Tablas
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// HR
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+// Scroll root
+#root,
+#__next {
+  isolation: isolate;
+}

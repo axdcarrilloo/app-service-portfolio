@@ -1,0 +1,46 @@
+<section id="ai-lab" class="ai-lab" aria-labelledby="ai-lab-title">
+  <div class="ai-lab__container">
+    <div class="ai-lab__header">
+      <span class="section-label">AI Lab</span>
+      <h2 id="ai-lab-title" class="section-heading">
+        {{ lang.isEn() ? 'AI Assistants & Agents' : 'Asistentes & Agentes de IA' }}
+      </h2>
+      <p class="ai-lab__subtitle">
+        {{ lang.isEn()
+          ? 'Using cutting-edge AI tools to design architecture, automate processes and accelerate development.'
+          : 'Usando herramientas de IA de vanguardia para diseñar arquitectura, automatizar procesos y acelerar el desarrollo.' }}
+      </p>
+    </div>
+
+    <div class="ai-lab__grid">
+      @for (tool of tools; track tool.name) {
+        <article class="ai-lab__card ai-lab__card--{{ tool.color }}" aria-labelledby="ai-{{ tool.name }}">
+          <div class="ai-lab__card-top">
+            <div class="ai-lab__card-icon" aria-hidden="true">{{ tool.icon }}</div>
+            <div>
+              <h3 id="ai-{{ tool.name }}" class="ai-lab__card-name">{{ tool.name }}</h3>
+              <div class="ai-lab__card-tags">
+                @for (tag of tool.tags; track tag) {
+                  <span class="ai-lab__tag">{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </div>
+          <p class="ai-lab__card-desc">
+            {{ lang.isEn() ? tool.descEn : tool.descEs }}
+          </p>
+        </article>
+      }
+    </div>
+
+    <!-- Integración callout -->
+    <div class="ai-lab__callout">
+      <span class="ai-lab__callout-icon" aria-hidden="true">⚡</span>
+      <p class="ai-lab__callout-text">
+        {{ lang.isEn()
+          ? 'This portfolio itself was designed, planned and built using Kiro + Claude Code — a showcase of AI-assisted development in action.'
+          : 'Este portafolio fue diseñado, planificado y construido usando Kiro + Claude Code — una demostración del desarrollo asistido por IA en acción.' }}
+      </p>
+    </div>
+  </div>
+</section>

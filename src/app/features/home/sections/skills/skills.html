@@ -1,0 +1,46 @@
+<section id="skills" class="skills" aria-labelledby="skills-title">
+  <div class="skills__container">
+    <h2 id="skills-title" class="skills__heading section-heading">Habilidades</h2>
+    <p class="skills__subheading section-subheading">
+      Tecnologías y herramientas con las que trabajo día a día
+    </p>
+
+    <div class="skills__grid">
+      @for (category of categories; track category.name) {
+        <div class="skills__category">
+          <div class="skills__category-header">
+            <span class="skills__category-icon" aria-hidden="true">{{ category.icon }}</span>
+            <h3 class="skills__category-title">{{ category.name }}</h3>
+          </div>
+
+          <ul class="skills__list" role="list" [attr.aria-label]="'Habilidades de ' + category.name">
+            @for (skill of category.skills; track skill.name) {
+              <li
+                class="skills__item"
+                [class.skills__item--featured]="skill.featured"
+              >
+                <div class="skills__item-header">
+                  <span class="skills__item-name">{{ skill.name }}</span>
+                  <span class="skills__item-percent" aria-hidden="true">{{ skill.level }}%</span>
+                </div>
+                <div
+                  class="skills__item-bar"
+                  role="progressbar"
+                  [attr.aria-valuenow]="skill.level"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-label]="skill.name + ': ' + skill.level + '%'"
+                >
+                  <div
+                    class="skills__item-level"
+                    [style.width.%]="skill.level"
+                  ></div>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

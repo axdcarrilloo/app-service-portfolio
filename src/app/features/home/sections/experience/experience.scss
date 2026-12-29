@@ -1,0 +1,235 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// EXPERIENCE — BEM Block
+// =============================================================================
+
+.experience {
+  @include section-base;
+  background: var(--color-bg);
+
+  &__container {
+    @include container;
+  }
+
+  &__heading {
+    text-align: center;
+  }
+
+  &__subheading {
+    text-align: center;
+    max-width: 55ch;
+    margin-inline: auto;
+    margin-bottom: $space-16;
+  }
+
+  // Timeline: línea central vertical
+  &__timeline {
+    position: relative;
+    @include flex-column;
+    gap: $space-8;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary), transparent);
+      transform: translateX(-50%);
+
+      @include respond-to('tablet') {
+        left: 20px;
+      }
+    }
+  }
+
+  // Item
+  &__item {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: $space-6;
+    align-items: start;
+    position: relative;
+
+    @include respond-to('tablet') {
+      grid-template-columns: 40px 1fr;
+      gap: $space-4;
+    }
+
+    // Modificador: izquierda (card en columna 1)
+    &--left {
+      .experience__card {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: right;
+
+        @include respond-to('tablet') {
+          grid-column: 2;
+          grid-row: 1;
+          text-align: left;
+        }
+      }
+
+      .experience__marker {
+        grid-column: 2;
+
+        @include respond-to('tablet') {
+          grid-column: 1;
+        }
+      }
+    }
+
+    // Modificador: derecha (card en columna 3)
+    &--right {
+      .experience__card {
+        grid-column: 3;
+        grid-row: 1;
+
+        @include respond-to('tablet') {
+          grid-column: 2;
+          grid-row: 1;
+        }
+      }
+
+      .experience__marker {
+        grid-column: 2;
+
+        @include respond-to('tablet') {
+          grid-column: 1;
+        }
+      }
+    }
+  }
+
+  // Marcador (punto en la línea)
+  &__marker {
+    @include flex-center;
+    padding-top: $space-5;
+    position: relative;
+    z-index: 1;
+
+    @include respond-to('tablet') {
+      padding-top: $space-5;
+    }
+  }
+
+  &__marker-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: 3px solid var(--color-bg);
+    box-shadow: 0 0 0 3px var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  // Card de experiencia
+  &__card {
+    @include card-base;
+    @include flex-column;
+    gap: $space-4;
+    text-align: left;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-4;
+    flex-wrap: wrap;
+
+    @include respond-to('mobile') {
+      flex-direction: column;
+      gap: $space-2;
+    }
+  }
+
+  &__card-meta {
+    @include flex-column;
+    gap: $space-1;
+  }
+
+  &__card-role {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: var(--color-text-primary);
+  }
+
+  &__card-company {
+    font-size: $text-base;
+    color: var(--color-primary-light);
+    font-weight: $font-medium;
+    max-width: none;
+  }
+
+  &__card-period {
+    font-size: $text-sm;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    padding: $space-1 $space-3;
+    background: var(--color-surface);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    height: fit-content;
+
+    @include respond-to('mobile') {
+      white-space: normal;
+      align-self: flex-start;
+    }
+  }
+
+  &__card-description {
+    font-size: $text-sm;
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: none;
+  }
+
+  &__card-achievements {
+    @include flex-column;
+    gap: $space-2;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  &__card-achievement {
+    font-size: $text-sm;
+    color: var(--color-text-secondary);
+    padding-left: $space-5;
+    position: relative;
+
+    &::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: $font-bold;
+    }
+  }
+
+  &__card-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    padding-top: $space-2;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__card-tech-tag {
+    padding: $space-1 $space-3;
+    background: rgba(108, 99, 255, 0.1);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    border-radius: var(--radius-full);
+    font-size: $text-xs;
+    color: var(--color-primary-light);
+    font-family: var(--font-mono);
+  }
+}

@@ -1,0 +1,141 @@
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact__container">
+    <h2 id="contact-title" class="contact__heading section-heading">Contacto</h2>
+    <p class="contact__subheading section-subheading">
+      ¿Tienes un proyecto en mente? Me encantaría escucharte
+    </p>
+
+    <div class="contact__grid">
+      <!-- Formulario -->
+      <div class="contact__form-wrapper">
+        @if (submitSuccess()) {
+          <div class="contact__success" role="alert" aria-live="polite">
+            <span class="contact__success-icon" aria-hidden="true">✓</span>
+            <p class="contact__success-text">
+              ¡Mensaje enviado! Me pondré en contacto pronto.
+            </p>
+          </div>
+        }
+
+        <form
+          class="contact__form"
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          novalidate
+          aria-label="Formulario de contacto"
+        >
+          <!-- Nombre -->
+          <div class="contact__form-group">
+            <label class="contact__label" for="contact-name">
+              Nombre <span aria-hidden="true" class="contact__label-required">*</span>
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              class="contact__input"
+              [class.contact__input--error]="isInvalid('name')"
+              formControlName="name"
+              placeholder="Tu nombre completo"
+              autocomplete="name"
+              [attr.aria-invalid]="isInvalid('name')"
+              [attr.aria-describedby]="isInvalid('name') ? 'contact-name-error' : null"
+            />
+            @if (isInvalid('name')) {
+              <span id="contact-name-error" class="contact__field-error" role="alert">
+                {{ fieldError('name') }}
+              </span>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="contact__form-group">
+            <label class="contact__label" for="contact-email">
+              Email <span aria-hidden="true" class="contact__label-required">*</span>
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              class="contact__input"
+              [class.contact__input--error]="isInvalid('email')"
+              formControlName="email"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              [attr.aria-invalid]="isInvalid('email')"
+              [attr.aria-describedby]="isInvalid('email') ? 'contact-email-error' : null"
+            />
+            @if (isInvalid('email')) {
+              <span id="contact-email-error" class="contact__field-error" role="alert">
+                {{ fieldError('email') }}
+              </span>
+            }
+          </div>
+
+          <!-- Mensaje -->
+          <div class="contact__form-group">
+            <label class="contact__label" for="contact-message">
+              Mensaje <span aria-hidden="true" class="contact__label-required">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              class="contact__textarea"
+              [class.contact__input--error]="isInvalid('message')"
+              formControlName="message"
+              placeholder="Cuéntame sobre tu proyecto..."
+              rows="5"
+              [attr.aria-invalid]="isInvalid('message')"
+              [attr.aria-describedby]="isInvalid('message') ? 'contact-message-error' : null"
+            ></textarea>
+            @if (isInvalid('message')) {
+              <span id="contact-message-error" class="contact__field-error" role="alert">
+                {{ fieldError('message') }}
+              </span>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="contact__submit"
+            [class.contact__submit--loading]="contactForm.disabled"
+          >
+            Enviar mensaje
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Información de contacto y redes -->
+      <aside class="contact__info" aria-label="Información de contacto">
+        <div class="contact__info-block">
+          <h3 class="contact__info-title">Hablemos</h3>
+          <p class="contact__info-text">
+            Estoy disponible para proyectos freelance, posiciones de tiempo completo
+            y colaboraciones interesantes.
+          </p>
+        </div>
+
+        <div class="contact__info-block">
+          <h3 class="contact__info-title">Encuéntrame en</h3>
+          <ul class="contact__social" role="list" aria-label="Redes sociales">
+            @for (link of socialLinks; track link.label) {
+              <li>
+                <a
+                  [href]="link.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact__social-link"
+                  [attr.aria-label]="link.ariaLabel"
+                >
+                  <span class="contact__social-icon" aria-hidden="true">{{ link.icon }}</span>
+                  <span class="contact__social-label">{{ link.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

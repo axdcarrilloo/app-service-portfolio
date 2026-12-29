@@ -1,0 +1,118 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.tech-stack {
+  @include section-base;
+  background: var(--color-bg);
+
+  &__container { @include container; }
+
+  &__header {
+    @include flex-column;
+    align-items: center;
+    text-align: center;
+    gap: $space-4;
+    margin-bottom: $space-8;
+  }
+
+  &__subtitle { max-width: 55ch; }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    justify-content: center;
+    margin-bottom: $space-8;
+
+    @include respond-to('mobile') {
+      gap: $space-1;
+      margin-bottom: $space-6;
+    }
+  }
+
+  &__filter-btn {
+    padding: $space-2 $space-4;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: $text-sm;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-card);
+    transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+
+    &:hover { color: var(--color-text-primary); border-color: var(--color-border-hover); }
+
+    &--active {
+      background: var(--color-primary-glow);
+      border-color: var(--color-primary);
+      color: var(--color-primary-light);
+    }
+
+    @include respond-to('mobile') {
+      padding: $space-1 $space-3;
+      font-size: $text-xs;
+    }
+  }
+
+  &__grid {
+    @include grid-auto(220px, $space-4);
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('mobile') {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    @include flex-column;
+    gap: $space-2;
+    padding: $space-4;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+
+    &:hover { border-color: var(--color-border-hover); }
+
+    &--featured {
+      border-color: rgba(79,156,249,0.2);
+
+      .tech-stack__item-name { color: var(--color-text-primary); font-weight: $font-semibold; }
+      .tech-stack__item-fill { background: var(--gradient-primary); }
+    }
+  }
+
+  &__item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__item-name {
+    font-size: $text-sm;
+    color: var(--color-text-secondary);
+    font-weight: $font-medium;
+    font-family: var(--font-mono);
+  }
+
+  &__item-level {
+    font-size: $text-xs;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+
+  &__item-bar {
+    height: 5px;
+    background: var(--color-surface);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  &__item-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+  }
+}

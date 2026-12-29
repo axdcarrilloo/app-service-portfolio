@@ -1,0 +1,175 @@
+// =============================================================================
+// MIXINS GLOBALES — app-services-portfolio
+// =============================================================================
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// Responsive — Media queries
+// -----------------------------------------------------------------------------
+/// @param {String} $bp - 'mobile' | 'tablet' | 'desktop' | 'wide' | 'ultrawide'
+@mixin respond-to($bp) {
+  @if $bp == 'mobile' {
+    @media (max-width: #{$bp-mobile}) { @content; }
+  } @else if $bp == 'tablet' {
+    @media (max-width: #{$bp-tablet}) { @content; }
+  } @else if $bp == 'desktop' {
+    @media (max-width: #{$bp-desktop}) { @content; }
+  } @else if $bp == 'wide' {
+    @media (max-width: #{$bp-wide}) { @content; }
+  } @else if $bp == 'ultrawide' {
+    @media (max-width: #{$bp-ultrawide}) { @content; }
+  } @else {
+    @media (max-width: #{$bp}) { @content; }
+  }
+}
+
+/// Media query desde un breakpoint hacia arriba
+@mixin respond-from($bp) {
+  @if $bp == 'mobile' {
+    @media (min-width: #{$bp-mobile}) { @content; }
+  } @else if $bp == 'tablet' {
+    @media (min-width: #{$bp-tablet}) { @content; }
+  } @else if $bp == 'desktop' {
+    @media (min-width: #{$bp-desktop}) { @content; }
+  } @else {
+    @media (min-width: #{$bp}) { @content; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Layout — Flexbox helpers
+// -----------------------------------------------------------------------------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// -----------------------------------------------------------------------------
+// Layout — CSS Grid helpers
+// -----------------------------------------------------------------------------
+/// Grid auto-fill responsivo
+/// @param {Length} $min-width - ancho mínimo de cada columna
+/// @param {Length} $gap - separación entre celdas
+@mixin grid-auto($min-width: 300px, $gap: 24px) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// -----------------------------------------------------------------------------
+// Contenedor centralizado
+// -----------------------------------------------------------------------------
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+
+  @include respond-to('tablet') {
+    padding-inline: $space-5;
+  }
+
+  @include respond-to('mobile') {
+    padding-inline: $space-4;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Tipografía
+// -----------------------------------------------------------------------------
+@mixin heading-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// Interactividad
+// -----------------------------------------------------------------------------
+@mixin focus-ring {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+@mixin hover-lift {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@mixin card-base {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: $space-6;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-primary);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Accesibilidad
+// -----------------------------------------------------------------------------
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Sección base BEM
+@mixin section-base {
+  padding-block: $space-20;
+
+  @include respond-to('tablet') {
+    padding-block: $space-12;
+  }
+
+  @include respond-to('mobile') {
+    padding-block: $space-8;
+  }
+}

@@ -1,0 +1,58 @@
+<section id="stack" class="tech-stack" aria-labelledby="stack-title">
+  <div class="tech-stack__container">
+    <div class="tech-stack__header">
+      <span class="section-label">Tech Stack</span>
+      <h2 id="stack-title" class="section-heading">
+        {{ lang.isEn() ? 'Technologies & Tools' : 'Tecnologías & Herramientas' }}
+      </h2>
+      <p class="tech-stack__subtitle">
+        {{ lang.isEn()
+          ? '7+ years working across the full stack — from Java microservices to Angular frontends and AI tools.'
+          : '7+ años trabajando en el stack completo — de microservicios Java a frontends Angular y herramientas de IA.' }}
+      </p>
+    </div>
+
+    <!-- Category filters -->
+    <div class="tech-stack__filters" role="group" [attr.aria-label]="lang.isEn() ? 'Filter by category' : 'Filtrar por categoría'">
+      <button
+        class="tech-stack__filter-btn"
+        [class.tech-stack__filter-btn--active]="activeCategory() === 'all'"
+        (click)="setCategory('all')"
+      >{{ lang.isEn() ? 'All' : 'Todos' }}</button>
+
+      @for (cat of categories; track cat.id) {
+        <button
+          class="tech-stack__filter-btn"
+          [class.tech-stack__filter-btn--active]="activeCategory() === cat.id"
+          (click)="setCategory(cat.id)"
+        >{{ lang.isEn() ? cat.labelEn : cat.labelEs }}</button>
+      }
+    </div>
+
+    <!-- Tech grid -->
+    <div class="tech-stack__grid" role="list" [attr.aria-label]="lang.isEn() ? 'Technologies' : 'Tecnologías'">
+      @for (tech of filteredTechs; track tech.name) {
+        <div
+          class="tech-stack__item"
+          [class.tech-stack__item--featured]="tech.featured"
+          role="listitem"
+        >
+          <div class="tech-stack__item-top">
+            <span class="tech-stack__item-name">{{ tech.name }}</span>
+            <span class="tech-stack__item-level" aria-hidden="true">{{ tech.level }}%</span>
+          </div>
+          <div
+            class="tech-stack__item-bar"
+            role="progressbar"
+            [attr.aria-valuenow]="tech.level"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-label]="tech.name + ': ' + tech.level + '%'"
+          >
+            <div class="tech-stack__item-fill" [style.width.%]="tech.level"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
