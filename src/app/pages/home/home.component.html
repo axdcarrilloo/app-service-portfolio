@@ -34,7 +34,12 @@
       </div>
 
       <div class="hero__cta-group">
-        <a href="mailto:AxDCarrilloo@gmail.com" class="hero__btn hero__btn--secondary" aria-label="Enviar email">
+        <a
+          href="files/Curriculum2(Alex Carrillo).pdf"
+          download="CV_Alex_Carrillo_Fullstack_AI_Engineer.pdf"
+          class="hero__btn hero__btn--secondary"
+          [attr.aria-label]="lang.isEn() ? 'Download Resume PDF' : 'Descargar CV en PDF'"
+        >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
