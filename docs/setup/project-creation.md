@@ -312,6 +312,116 @@ Compensa el header fijo en cada breakpoint:
 
 ---
 
+## 11. Linting — ESLint + @angular-eslint + Prettier
+
+Se configuró análisis estático de código con ESLint v10 (flat config) para TypeScript y templates HTML.
+
+### Paquetes instalados
+
+```bash
+pnpm add -D eslint typescript-eslint \
+  @angular-eslint/eslint-plugin \
+  @angular-eslint/eslint-plugin-template \
+  @angular-eslint/template-parser \
+  @angular-eslint/schematics \
+  eslint-config-prettier
+```
+
+| Paquete | Versión | Rol |
+|---------|---------|-----|
+| `eslint` | 10.17.0 | Linter base (flat config) |
+| `typescript-eslint` | 8.77.0 | Reglas y parser TypeScript |
+| `@angular-eslint/eslint-plugin` | 22.9.0 | Reglas Angular para `.ts` |
+| `@angular-eslint/eslint-plugin-template` | 22.9.0 | Reglas Angular para `.html` |
+| `@angular-eslint/template-parser` | 22.9.0 | Parser de templates |
+| `@angular-eslint/schematics` | 22.9.0 | Builder `ng lint` |
+| `eslint-config-prettier` | 10.2.0 | Desactiva reglas de formato |
+
+### Configuración — `eslint.config.mjs`
+
+Flat config ESLint v10 en formato ESM. Tres bloques principales:
+
+```javascript
+export default tseslint.config(
+  { ignores: ['dist/**', 'node_modules/**', '.angular/**'] },
+
+  // TypeScript
+  {
+    files: ['**/*.ts'],
+    extends: [...tseslint.configs.recommended, ...tseslint.configs.stylistic],
+    plugins: { '@angular-eslint': angularPlugin },
+    rules: { /* reglas Angular + TS */ },
+  },
+
+  // HTML templates
+  {
+    files: ['**/*.html'],
+    plugins: { '@angular-eslint/template': templatePlugin },
+    languageOptions: { parser: templateParser },
+    rules: { /* reglas accesibilidad + templates */ },
+  },
+
+  prettier, // siempre al final
+);
+```
+
+> **Nota sobre `processInlineTemplates`:** El processor para templates inline se omitió porque todos los componentes del proyecto usan `templateUrl` (archivos `.html` externos), no templates inline en el decorador.
+
+### Target en `angular.json`
+
+```json
+"lint": {
+  "builder": "@angular-eslint/builder:lint",
+  "options": {
+    "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+  }
+}
+```
+
+### Scripts en `package.json`
+
+```json
+"lint":      "eslint src/",
+"lint:fix":  "eslint src/ --fix",
+"lint:html": "eslint src/ --ext .html"
+```
+
+### Configuración pnpm v12 — `pnpm-workspace.yaml`
+
+pnpm v12 requiere aprobación explícita de build scripts para paquetes nativos. Configurado en `pnpm-workspace.yaml` (ya no en `package.json["pnpm"]`):
+
+```yaml
+onlyBuiltDependencies:
+  - "@parcel/watcher"
+  - esbuild
+  - lmdb
+  - msgpackr-extract
+```
+
+### VS Code — `.vscode/settings.json`
+
+```json
+{
+  "eslint.useFlatConfig": true,
+  "eslint.validate": ["typescript", "html"],
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
+}
+```
+
+### Resultado inicial del linting
+
+```
+✖ 2 problems (0 errors, 2 warnings)
+  contact.ts:57  warning  no-console  (console.log del formulario)
+  server.ts:61   warning  no-console  (console.log del servidor SSR)
+```
+
+0 errores en todo el código fuente desde el inicio.
+
+---
+
 ## Decisiones de Arquitectura
 
 ### Angular v21 (LTS)
@@ -358,3 +468,11 @@ La imagen de perfil es el LCP de la página home. Se usó `<img>` nativo con `lo
 
 ### Responsividad — Mobile-first with breakpoints
 Diseño responsivo implementado con mixins SCSS `respond-to` / `respond-from` sobre 4 breakpoints. El `container` mixin ajusta el padding horizontal en cada nivel. El hero bento grid tiene layouts específicos para cada breakpoint usando CSS Grid `grid-template-columns` y posicionamiento explícito de cards.
+
+### Linting — ESLint v10 flat config
+- `eslint.config.mjs` (ESM) como formato moderno para ESLint v9+
+- `@angular-eslint@22` compatible con Angular v21 (sigue el versionado de Angular)
+- `typescript-eslint@8` para reglas type-aware en TypeScript
+- `eslint-config-prettier` al final de la config para delegar el formato a Prettier
+- El `processInlineTemplates` processor se omite (todos los componentes usan `templateUrl`)
+- `pnpm-workspace.yaml` para aprobar builds de paquetes nativos en pnpm v12

@@ -43,8 +43,19 @@ __screenshots__/
 build.log
 git-info.txt
 git-step.txt
+git-status.txt
 commit-msg.txt
-/out-tsc
+ng-add.txt
+install.txt
+install2.txt
+approve.txt
+pnpm-install.txt
+lint-test.txt
+lint-full.txt
+pnpm.yaml
+rm-output.txt
+push-output.txt
+*.txt
 
 # System files
 .DS_Store

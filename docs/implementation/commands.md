@@ -12,6 +12,8 @@ Todos los comandos disponibles para desarrollo, build y despliegue del portafoli
 | `pnpm start` | `ng serve` | Servidor de desarrollo en `http://localhost:4200` |
 | `pnpm run build` | `ng build` | Build SSG de producción (6 páginas pre-renderizadas) |
 | `pnpm run watch` | `ng build --watch --configuration development` | Build en modo watch |
+| `pnpm run lint` | `eslint src/` | Linting de TypeScript y HTML templates |
+| `pnpm run lint:fix` | `eslint src/ --fix` | Auto-corregir problemas de linting |
 | `pnpm test` | `ng test` | Tests unitarios con Vitest |
 
 ---
@@ -58,6 +60,79 @@ npx serve dist/app-services-portfolio/browser
 
 # Alternativa: http-server
 npx http-server dist/app-services-portfolio/browser -p 8080
+```
+
+---
+
+## Linting
+
+### Ejecutar análisis de código
+
+```bash
+pnpm run lint
+# → Analiza src/**/*.ts y src/**/*.html
+# → Muestra errores (bloquean CI) y warnings (informativos)
+# → Sin salida = código limpio ✅
+```
+
+### Auto-corregir problemas
+
+```bash
+pnpm run lint:fix
+# → Corrige automáticamente:
+#   · Comillas simples vs dobles
+#   · Punto y coma faltante
+#   · Imports no usados
+#   · Orden de propiedades
+# → Problemas complejos requieren corrección manual
+```
+
+### Via Angular CLI (equivalente)
+
+```bash
+ng lint
+# → Usa el target configurado en angular.json
+# → @angular-eslint/builder:lint sobre src/**/*.ts y src/**/*.html
+```
+
+### Estado del código
+
+```
+✖ 2 problems (0 errors, 2 warnings)
+```
+El proyecto arrancó con solo 2 warnings en `console.log` — ningún error de Angular ni TypeScript.
+
+### Configuración
+
+| Archivo | Propósito |
+|---------|-----------|
+| `eslint.config.mjs` | Flat config ESLint v10 con todas las reglas |
+| `.prettierrc` | Formateo (singleQuote, trailingComma, endOfLine lf) |
+| `.vscode/settings.json` | Auto-fix ESLint on save + Prettier como formatter |
+| `pnpm-workspace.yaml` | pnpm v12: builds aprobados para paquetes nativos |
+
+### Reglas configuradas
+
+**TypeScript (`.ts`):**
+```
+@angular-eslint/component-selector     → error  (prefix app, kebab-case)
+@angular-eslint/directive-selector     → error  (prefix app, camelCase)
+@angular-eslint/no-output-native       → error
+@angular-eslint/use-lifecycle-interface → warn
+@typescript-eslint/no-explicit-any     → warn
+@typescript-eslint/no-unused-vars      → warn
+no-console                             → warn (solo warn/error permitidos)
+```
+
+**HTML Templates (`.html`):**
+```
+@angular-eslint/template/alt-text                    → error
+@angular-eslint/template/valid-aria                  → error
+@angular-eslint/template/label-has-associated-control → warn
+@angular-eslint/template/click-events-have-key-events → warn
+@angular-eslint/template/interactive-supports-focus   → warn
+@angular-eslint/template/no-negated-async             → warn
+@angular-eslint/template/use-track-by-function        → warn
 ```
 
 ---

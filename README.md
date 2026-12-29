@@ -13,6 +13,9 @@ Desarrollado con **Angular v21 (LTS)**, SCSS + metodología **BEM**, routing mul
 | @angular/ssr | v21.2 | SSG / Prerendering |
 | TypeScript | ~5.9 | Lenguaje |
 | SCSS + BEM | — | Estilos por componente |
+| ESLint | 10.x | Linting TypeScript + HTML |
+| @angular-eslint | 22.x | Reglas Angular + accesibilidad |
+| Prettier | 3.x | Formateo de código |
 | Inter / JetBrains Mono | — | Tipografías (Google Fonts) |
 | pnpm | 12.x | Package manager |
 | Angular CLI | v21.2 | Tooling |
@@ -38,6 +41,12 @@ pnpm start
 
 # Build de producción (SSG — 6 páginas pre-renderizadas)
 pnpm run build
+
+# Linting (TypeScript + HTML templates)
+pnpm run lint
+
+# Auto-corregir problemas de linting
+pnpm run lint:fix
 
 # Ejecutar tests
 pnpm test
@@ -93,7 +102,10 @@ app-services-portfolio/
 │       ├── _reset.scss                # Reset CSS3 moderno
 │       ├── _typography.scss           # Escala tipográfica + clases de sección
 │       └── _page.scss                 # Estilos base para páginas independientes
-└── angular.json                       # outputMode: static, budgets, preprocessor
+├── .prettierrc                            # Formateo: singleQuote, trailingComma, endOfLine lf
+├── eslint.config.mjs                      # ESLint flat config (TS + HTML + Angular + Prettier)
+├── pnpm-workspace.yaml                    # pnpm v12: builds aprobados para paquetes nativos
+└── angular.json                           # outputMode: static, budgets, preprocessor, lint target
 ```
 
 ---
@@ -122,7 +134,29 @@ app-services-portfolio/
 
 ---
 
-## Responsividad
+## Linting
+
+Configurado con **ESLint v10** (flat config) + **@angular-eslint v22** + **typescript-eslint v8**.
+
+```bash
+pnpm run lint       # Analizar src/ — TypeScript (.ts) y templates HTML (.html)
+pnpm run lint:fix   # Auto-corregir problemas corregibles
+ng lint             # Equivalente vía Angular CLI (target en angular.json)
+```
+
+**Reglas activas:**
+
+| Categoría | Ejemplos de reglas |
+|-----------|-------------------|
+| Angular TS | `component-selector`, `directive-selector`, `use-lifecycle-interface` |
+| TypeScript | `no-explicit-any` (warn), `no-unused-vars` (warn) |
+| Accesibilidad | `alt-text` (error), `valid-aria` (error), `click-events-have-key-events` (warn) |
+| Templates | `no-negated-async` (warn), `use-track-by-function` (warn) |
+| Prettier | deshabilita reglas de formato (defer a Prettier) |
+
+Configuración: [`eslint.config.mjs`](eslint.config.mjs)
+
+---
 
 Diseño adaptado a 4 tipos de pantalla usando breakpoints SCSS con `max-width`:
 
