@@ -192,10 +192,12 @@ Select-String -Path "dist\app-services-portfolio\browser\index.html" -Pattern "b
 **Objetivo:** Mergear `develop` a `main` para activar el workflow de despliegue
 por primera vez.
 
-**Pasos:**
-1. En GitHub: `Pull requests` → `New pull request`
-2. Base: `master` ← Compare: `develop`
-3. Título: `feat: initial portfolio deployment`
+**⚠️ Los PRs los crea el desarrollador manualmente desde GitHub. Kiro nunca genera PRs.**
+
+**Pasos manuales en GitHub:**
+1. Ir a `https://github.com/axdcarrilloo/app-service-portfolio`
+2. `Pull requests` → `New pull request`
+3. Base: `master` ← Compare: `develop`
 4. Revisar los cambios y mergear
 5. Ir a `Actions` → ver el workflow corriendo
 6. Esperar a que los dos jobs (`build` y `deploy`) terminen en verde ✅
