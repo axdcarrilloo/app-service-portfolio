@@ -413,12 +413,10 @@ onlyBuiltDependencies:
 ### Resultado inicial del linting
 
 ```
-✖ 2 problems (0 errors, 2 warnings)
-  contact.ts:57  warning  no-console  (console.log del formulario)
-  server.ts:61   warning  no-console  (console.log del servidor SSR)
+✖ 0 problems (0 errors, 0 warnings)
 ```
 
-0 errores en todo el código fuente desde el inicio.
+Estado final: **0 errores, 0 warnings** tras crear `LoggerService` y corregir `server.ts`.
 
 ---
 
@@ -457,11 +455,17 @@ export class LanguageService {
 
 Cada componente inyecta el servicio y usa `lang.isEn()` en el template para mostrar el texto correcto.
 
-### Navegación multipágina
-- `RouterLink` con paths absolutos (`/services`, `/experience`, etc.)
-- `RouterLinkActive` para estados activos del menú (sin `IntersectionObserver`)
-- `scrollPositionRestoration: 'top'` para restaurar scroll al navegar
-- `withViewTransitions()` para animaciones de transición entre páginas
+### Arquitectura de carpetas — pages/components/services
+La estructura final de `src/app/` responde a una separación clara de responsabilidades:
+- `pages/` — cada ruta tiene su propio directorio con sus 3 archivos (.ts, .html, .scss). Sin wrappers intermedios.
+- `components/` — exclusivamente componentes reutilizados en múltiples páginas (header, footer).
+- `services/` — lógica injectable: `LanguageService` (toggle ES/EN) y `LoggerService` (logging centralizado sin violar la regla `no-console`).
+
+### LoggerService — logging sin advertencias de ESLint
+La regla `no-console` de ESLint evita el uso directo de `console.*` en componentes. `LoggerService` centraliza el logging con `/* eslint-disable no-console */` a nivel de archivo — el único punto autorizado para interactuar con la consola. Los métodos `log()` y `debug()` solo ejecutan en modo desarrollo (`isDevMode()`).
+
+### Corrección header overlapping content
+`app.ts` usaba template inline sin `styleUrl: './app.scss'`. Los estilos de `.app-main { padding-top: 72px }` no se aplicaban, haciendo que el header fijo cubriera el contenido. Solución: agregar `styleUrl: './app.scss'` al decorador `@Component`.
 
 ### Foto de perfil — LCP optimizado
 La imagen de perfil es el LCP de la página home. Se usó `<img>` nativo con `loading="eager"` y `fetchpriority="high"` para garantizar que el browser la descargue con la máxima prioridad. Dimensiones explícitas (`width/height`) para evitar CLS.

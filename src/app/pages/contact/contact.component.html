@@ -1,0 +1,45 @@
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact__container">
+
+    <!-- Encabezado -->
+    <div class="contact__header">
+      <span class="section-label">{{ lang.isEn() ? "Let's talk" : 'Hablemos' }}</span>
+      <h2 id="contact-title" class="contact__heading section-heading">
+        {{ lang.isEn() ? 'Contact' : 'Contacto' }}
+      </h2>
+      <p class="contact__subheading">
+        {{ lang.isEn()
+          ? 'Available for freelance projects, full-time positions and interesting collaborations.'
+          : 'Disponible para proyectos freelance, posiciones de tiempo completo y colaboraciones interesantes.' }}
+      </p>
+    </div>
+
+    <!-- Cards de contacto -->
+    <ul class="contact__grid" role="list" aria-label="{{ lang.isEn() ? 'Contact channels' : 'Canales de contacto' }}">
+      @for (link of links; track link.href) {
+        <li>
+          <a
+            [href]="link.href"
+            target="{{ link.href.startsWith('mailto') || link.href.startsWith('tel') ? '_self' : '_blank' }}"
+            rel="noopener noreferrer"
+            class="contact__card"
+            [class.contact__card--highlight]="link.highlight"
+            [attr.aria-label]="link.ariaLabel"
+          >
+            <span class="contact__card-icon" aria-hidden="true">{{ link.icon }}</span>
+            <div class="contact__card-info">
+              <span class="contact__card-label">
+                {{ lang.isEn() ? link.labelEn : link.labelEs }}
+              </span>
+              <span class="contact__card-value">{{ link.value }}</span>
+            </div>
+            <svg class="contact__card-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </li>
+      }
+    </ul>
+
+  </div>
+</section>

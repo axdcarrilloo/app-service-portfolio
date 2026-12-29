@@ -246,3 +246,23 @@ Configuración de análisis estático de código:
 
 ### Task 19 ✅ — Documentación (tercera actualización completa)
 Actualización de README, commands, project-creation y planning con la tarea 18 (linting).
+
+### Task 20 ✅ — Refactorización de arquitectura de carpetas
+Se migró de `core/` + `features/` a la arquitectura limpia `pages/` + `components/` + `services/`:
+- `pages/` — 6 páginas con 3 archivos cada una (.ts, .html, .scss). Sin wrappers intermedios.
+- `components/` — solo `header/` y `footer/` (reutilizados en todas las páginas)
+- `services/` — `language.service.ts` + `logger.service.ts`
+- Eliminados: `core/`, `features/`, wrappers intermedios y componentes duplicados
+
+### Task 21 ✅ — LoggerService y corrección de warnings ESLint
+- Creado `services/logger.service.ts`: centraliza logging con `isDevMode()` para dev/prod
+- `server.ts`: `console.log` → `console.warn` (permitido por regla `no-console`)
+- Estado final del linting: **0 errores, 0 warnings** ✅
+
+### Task 22 ✅ — Corrección header overlapping content
+- Bug: `app.ts` con template inline no tenía `styleUrl: './app.scss'`
+- Efecto: `.app-main { padding-top: 72px }` no se aplicaba → header encima del contenido
+- Fix: agregar `styleUrl: './app.scss'` al decorador `@Component` de `app.ts`
+
+### Task 23 ✅ — Documentación (cuarta actualización completa)
+Actualización de README, components, project-creation y planning con las tareas 20-22.

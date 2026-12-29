@@ -1,0 +1,30 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.footer {
+  padding-block: $space-8;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+
+  &__container { @include container; }
+
+  &__content {
+    @include flex-column-center;
+    gap: $space-2;
+    text-align: center;
+  }
+
+  &__copy {
+    font-size: $text-sm;
+    color: var(--color-text-muted);
+    max-width: none;
+  }
+
+  &__tech {
+    font-size: $text-xs;
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    max-width: none;
+  }
+}

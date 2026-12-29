@@ -24,8 +24,8 @@ Desarrollado con **Angular v21 (LTS)**, SCSS + metodología **BEM**, routing mul
 
 ## Requisitos Previos
 
-- **Node.js** v20 o superior
-- **pnpm** v8 o superior: `npm install -g pnpm`
+- **Node.js** v22 o superior
+- **pnpm** v12: `npm install -g pnpm`
 - **Angular CLI v21**: `pnpm dlx @angular/cli@21` (sin instalar globalmente)
 
 ---
@@ -59,54 +59,32 @@ Ver todos los comandos disponibles en [`docs/implementation/commands.md`](docs/i
 
 ---
 
-## Estructura de Carpetas
+## Arquitectura de Carpetas
 
 ```
-app-services-portfolio/
-├── aidlc-docs/
-│   └── planning.md                    # Planificación IA-asistida (histórico)
-├── docs/
-│   ├── setup/
-│   │   └── project-creation.md        # Proceso de creación y decisiones
-│   └── implementation/
-│       ├── components.md              # Guía de componentes, rutas y BEM
-│       └── commands.md                # Referencia completa de comandos
-├── public/
-│   └── icons/
-│       ├── logo-portafolio.png        # Logo / favicon (2048×2048, monograma AxDC)
-│       └── Alex-Dair-Perfil-HV.png    # Foto de perfil del desarrollador (436×431)
-├── src/
-│   ├── app/
-│   │   ├── app.ts                     # Componente raíz (Header + router-outlet + Footer)
-│   │   ├── app.routes.ts              # Rutas con lazy loading
-│   │   ├── app.routes.server.ts       # Configuración SSG por ruta
-│   │   ├── app.config.ts              # Configuración del cliente
-│   │   ├── app.config.server.ts       # Configuración SSG del servidor
-│   │   ├── core/
-│   │   │   ├── layout/
-│   │   │   │   ├── header/            # Navegación + toggle ES/EN + RouterLinkActive
-│   │   │   │   └── footer/            # Pie de página
-│   │   │   └── services/
-│   │   │       └── language.service.ts # Toggle ES/EN (signal<Lang>)
-│   │   └── features/
-│   │       ├── home/                  # Ruta /  → Hero bento dashboard
-│   │       │   └── sections/hero/
-│   │       ├── services/              # Ruta /services  (lazy)
-│   │       ├── experience/            # Ruta /experience (lazy)
-│   │       ├── stack/                 # Ruta /stack      (lazy)
-│   │       ├── ai-lab/                # Ruta /ai-lab     (lazy)
-│   │       └── contact/               # Ruta /contact    (lazy)
-│   └── styles/
-│       ├── _variables.scss            # Paleta dark navy + variables SCSS
-│       ├── _mixins.scss               # Responsive, flexbox, grid helpers
-│       ├── _reset.scss                # Reset CSS3 moderno
-│       ├── _typography.scss           # Escala tipográfica + clases de sección
-│       └── _page.scss                 # Estilos base para páginas independientes
-├── .prettierrc                            # Formateo: singleQuote, trailingComma, endOfLine lf
-├── eslint.config.mjs                      # ESLint flat config (TS + HTML + Angular + Prettier)
-├── pnpm-workspace.yaml                    # pnpm v12: builds aprobados para paquetes nativos
-└── angular.json                           # outputMode: static, budgets, preprocessor, lint target
+src/app/
+│
+├── pages/                     ← Páginas independientes (.ts + .html + .scss)
+│   ├── home/                  → /          (bento grid dashboard)
+│   ├── services/              → /services
+│   ├── experience/            → /experience
+│   ├── stack/                 → /stack
+│   ├── ai-lab/                → /ai-lab
+│   └── contact/               → /contact
+│
+├── components/                ← Solo componentes reutilizables
+│   ├── header/                # Navegación + toggle ES/EN + RouterLinkActive
+│   └── footer/                # Pie de página con copyright
+│
+└── services/                  ← Servicios de lógica de negocio
+    ├── language.service.ts    # Toggle ES/EN con Angular Signals
+    └── logger.service.ts      # Logging centralizado (sin warnings ESLint)
 ```
+
+**Regla de arquitectura:**
+- `pages/` — cada carpeta es una ruta con sus 3 archivos completos (`.ts`, `.html`, `.scss`). Sin wrappers ni duplicación.
+- `components/` — solo componentes usados en múltiples páginas (header, footer).
+- `services/` — lógica reutilizable injectable.
 
 ---
 
@@ -114,23 +92,34 @@ app-services-portfolio/
 
 | Ruta | Página | Descripción | Lazy |
 |------|--------|-------------|------|
-| `/` | Home | Hero bento dashboard: perfil, servicios, stack, experiencia, proyectos, contacto | ✅ |
+| `/` | Home | Bento grid dashboard: perfil, IA, servicios, stack, experiencia, proyectos, contacto | ✅ |
 | `/services` | Servicios | 6 tarjetas de servicios profesionales | ✅ |
 | `/experience` | Experiencia | Timeline de 7 posiciones laborales (2018–presente) | ✅ |
 | `/stack` | Tech Stack | Grid filtrable de tecnologías con niveles | ✅ |
-| `/ai-lab` | AI Lab | Herramientas IA: Kiro, Claude Code, Amazon Q, GitHub Copilot | ✅ |
-| `/contact` | Contacto | Formulario reactivo + datos y redes sociales | ✅ |
+| `/ai-lab` | AI Lab | Kiro, Claude Code, Amazon Q, GitHub Copilot | ✅ |
+| `/contact` | Contacto | 5 canales de contacto con cards interactivas | ✅ |
 
 ---
 
 ## Diseño
 
-- **Paleta**: dark navy (`#06080f`) con azul eléctrico (`#4f9cf9`) como primario y púrpura (`#8b5cf6`) para elementos de IA
-- **Hero**: bento grid dashboard compacto con 7 cards
+- **Paleta**: dark navy (`#06080f`) con azul eléctrico (`#4f9cf9`) y púrpura (`#8b5cf6`) para IA
+- **Home**: bento grid dashboard compacto con 7 cards
 - **Foto de perfil**: `public/icons/Alex-Dair-Perfil-HV.png` — circular con borde de gradiente, `loading="eager"` como LCP
 - **Tipografía**: Inter (UI) + JetBrains Mono (código/monoespaciado)
-- **Bilingüe**: toggle ES / EN mediante `LanguageService` (signal reactivo)
+- **Bilingüe**: toggle ES / EN mediante `LanguageService` (Angular Signals)
 - **Logo / favicon**: `public/icons/logo-portafolio.png` (monograma AxDC, 2048×2048)
+
+---
+
+## Responsividad
+
+| Dispositivo | Breakpoint | Comportamiento clave |
+|-------------|-----------|----------------------|
+| **Desktop** | `> 1024px` | Bento 3 columnas, grids de 3 columnas |
+| **Laptop** | `769px – 1024px` | Bento 2 columnas asimétricas (1.5fr + 1fr) |
+| **Tablet** | `≤ 768px` | Hero main+AI ancho completo, grids 2 columnas |
+| **Mobile** | `≤ 480px` | Todo 1 columna, botones full-width, perfil centrado |
 
 ---
 
@@ -141,35 +130,41 @@ Configurado con **ESLint v10** (flat config) + **@angular-eslint v22** + **types
 ```bash
 pnpm run lint       # Analizar src/ — TypeScript (.ts) y templates HTML (.html)
 pnpm run lint:fix   # Auto-corregir problemas corregibles
-ng lint             # Equivalente vía Angular CLI (target en angular.json)
+ng lint             # Equivalente vía Angular CLI
 ```
 
-**Reglas activas:**
-
-| Categoría | Ejemplos de reglas |
-|-----------|-------------------|
-| Angular TS | `component-selector`, `directive-selector`, `use-lifecycle-interface` |
-| TypeScript | `no-explicit-any` (warn), `no-unused-vars` (warn) |
-| Accesibilidad | `alt-text` (error), `valid-aria` (error), `click-events-have-key-events` (warn) |
-| Templates | `no-negated-async` (warn), `use-track-by-function` (warn) |
-| Prettier | deshabilita reglas de formato (defer a Prettier) |
+**Estado:** `0 errores, 0 warnings` ✅
 
 Configuración: [`eslint.config.mjs`](eslint.config.mjs)
 
 ---
 
-Diseño adaptado a 4 tipos de pantalla usando breakpoints SCSS con `max-width`:
+## Linting
 
-| Dispositivo | Breakpoint | Comportamiento clave |
-|-------------|-----------|----------------------|
-| **Desktop** | `> 1024px` | Hero bento 3 columnas, grids de 3 columnas |
-| **Laptop** | `769px – 1024px` | Hero bento 2 columnas asimétricas (1.5fr + 1fr) |
-| **Tablet** | `≤ 768px` | Hero main+AI ancho completo, grids 2 columnas |
-| **Mobile** | `≤ 480px` | Todo 1 columna, botones full-width, perfil centrado |
+**`LoggerService`** — `src/app/services/logger.service.ts`
+
+Servicio centralizado para logging. Único archivo del proyecto autorizado a usar `console.*`:
+
+```typescript
+// En cualquier componente o servicio
+private readonly logger = inject(LoggerService);
+
+this.logger.log('Mensaje');   // solo en desarrollo
+this.logger.debug('Debug');   // solo en desarrollo
+this.logger.warn('Alerta');   // siempre visible
+this.logger.error('Error');   // siempre visible
+```
 
 ---
 
 ## Despliegue — GitHub Pages
+
+### Repositorio
+`https://github.com/axdcarrilloo/app-service-portfolio`
+
+### Ramas
+- `develop` — rama de desarrollo activa
+- `master` — rama de producción (trigger del CI/CD)
 
 ### Manual
 ```bash
@@ -178,34 +173,11 @@ npx gh-pages -d dist/app-services-portfolio/browser
 ```
 
 ### Automático con GitHub Actions
-
-Crea `.github/workflows/deploy.yml`:
+Workflow en `.github/workflows/deploy.yml` — se dispara en cada push a `master`.
 
 ```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 12
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-      - run: pnpm install
-      - run: pnpm run build
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist/app-services-portfolio/browser
+- run: pnpm install --frozen-lockfile --ignore-scripts
+- run: pnpm exec ng build --base-href /app-service-portfolio/
 ```
 
 ---
@@ -215,6 +187,7 @@ jobs:
 | Archivo | Contenido |
 |---------|-----------|
 | [`aidlc-docs/planning.md`](aidlc-docs/planning.md) | Planificación IA-asistida completa del proyecto |
+| [`aidlc-docs/github-pages-deployment.md`](aidlc-docs/github-pages-deployment.md) | Plan de despliegue en GitHub Pages |
 | [`docs/setup/project-creation.md`](docs/setup/project-creation.md) | Proceso de creación, herramientas y decisiones arquitectónicas |
 | [`docs/implementation/components.md`](docs/implementation/components.md) | Guía de componentes, rutas, BEM y convenciones TypeScript |
 | [`docs/implementation/commands.md`](docs/implementation/commands.md) | Referencia de todos los comandos disponibles |
